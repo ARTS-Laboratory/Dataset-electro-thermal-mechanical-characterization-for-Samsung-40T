@@ -10,34 +10,6 @@ Repo containing the datasets for the Samsung 40T battery for electro-thermal, me
   - **Diameter**: 21.22mm
   - **Surface Area**: 14.145cm^2 
 
-## Test Types 
-- Hybrid Pulse Power Characterization Tests (HPPC)
-  - Current pulses are applied to the battery to test its response
-- Multiple Cycles Tests
-  - Batteries are cycled multiple times per test
-- Single Cycle Tests
-  - Batteries are only cycled once per test
-
-## Test Setups
-- Different datasets may use different test setups 
-- As of now there are 2 separate test setups that were used to collect data
-1) **Liquid Cooled Insulated Cell (LCIC) Test-setup**: 
-    - The test-setup is forced convection 
-      - Liquid cooled
-    - Electro-thermal-mechanical 
-    - Test-setup:
-    <!-- Image is 6.5 in wide -->
-      <p align="center">
-      <img src="media/LCIC_test_setup.png" title="LCIC Test setup used to collect data" alt="LCIC Test-setup" width="500"/>
-      </p>
-
-2) **Placeholder**: 
-    - Test-setup:
-    <!-- Image is 6.5 in wide -->
-      <p align="center">
-      <img src="media/Placeholder_test_setup.png" title="Placeholder Test setup used to collect data" alt="Placeholder" width="500"/>
-      </p>
-
 ## Licensing and Citation
 
 This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License [cc-by-sa 4.0].
