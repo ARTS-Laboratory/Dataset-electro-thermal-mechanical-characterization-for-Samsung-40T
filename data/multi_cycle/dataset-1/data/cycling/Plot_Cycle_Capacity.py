@@ -1,93 +1,78 @@
-"""Place this script beside the three cell folders and run it."""
+"""
+ONE-OFF SCRIPT FOR SAMSUNG 40T MULTI-CYCLE DATASET 1
 
-import IPython as IP
-IP.get_ipython().run_line_magic('reset', '-sf')
-#%% import modules and set default fonts and colors
-   	
+This early test used its own folder layout, cycle filenames, and column order.
+This version of the capacity plot is specific to those records. For the
+standard script to use with other datasets, use a recent version from the
+Samsung 30Q multi-cycle repository:
+https://github.com/ARTS-Laboratory/Dataset-electro-thermal-mechanical-characterization-for-Samsung-30Q/tree/main/data/multi_cycle
+
+Place this script in data/cycling/ beside cell_1, cell_2, and cell_3.
+For example, cell 1, cycle 12 is cell_1/discharge_data/1_DischargeCycle12.lvm.
+The 40T files start with measurements on the first row. Their first three
+columns are time (s), voltage (V), and current (A). A one-row file has no
+elapsed discharge time and is omitted from the plot.
 """
-Default plot formatting code for Austin Downey's series of open source notes/
-books. This common header is used to set the fonts and format.
-   	
-Header file last updated May 16, 2024
-"""
-   	
-import numpy as np
-import scipy as sp
-import matplotlib.pyplot as plt
-import matplotlib as mpl
-   	
+
+#%% Import modules and set default plot formatting
 from pathlib import Path
-import re
 
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
-plt.close('all')
 
-def discharge_capacity(path):
-    """Integrate measured discharge current over time and return amp-hours."""
-    if path.stat().st_size == 0:
-        return float("nan")
-    # The first two columns are seconds and amps. LabVIEW header text becomes NaN.
-    data = pd.read_csv(path, sep="\t", header=None, usecols=[0, 1], low_memory=False)
-    time = pd.to_numeric(data[0], errors="coerce")
-    amps = -pd.to_numeric(data[1], errors="coerce").clip(upper=0)
-
-    seconds = time.diff()
-    # Samples are about 1 s apart. Skip clock resets and gaps longer than 10 s.
-    seconds = seconds.where((seconds > 0) & (seconds <= 10))
-    average_amps = (amps + amps.shift()) / 2
-    return (average_amps * seconds).sum(min_count=1) / 3600
-
-
+plt.close("all")
 folder = Path(__file__).resolve().parent
-data_folder = folder
-
-cells = {
-    "cell1": folder / "cell_1",
-    "cell2": folder / "cell_2",
-    "cell3": folder / "cell_3",
-}
+images = folder / "images"
+images.mkdir(exist_ok=True)
 
 
-def read_cell(number):
-    """Return discharge capacity in Ah, indexed by recorded cycle number."""
-    cell = cells.get(f"cell{number}")
-    if cell is None:
-        raise FileNotFoundError(f"Could not find Cell {number} in {data_folder}")
-
+#%% Read the recorded discharge cycles
+def read_cell(discharge_folder, cell_number):
+    """Return discharge capacity in Ah, indexed by the cycle in the filename."""
+    prefix = f"{cell_number}_DischargeCycle"
     capacities = {}
-    for path in cell.glob("[Dd]ischarg*/*"):
-        # The final number in each discharge filename is its recorded cycle number.
-        match = re.search(r"(\d+)\.(?:lvm|txt)$", path.name, re.IGNORECASE)
-        if match:
-            capacities[int(match[1])] = discharge_capacity(path)
+    for path in discharge_folder.glob(f"{prefix}*.lvm"):
+        cycle = path.stem[len(prefix):]
+        if not cycle.isdecimal() or path.stat().st_size == 0:
+            continue
 
-    values = pd.Series(capacities, dtype=float).sort_index()
-    if values.dropna().empty:
-        raise ValueError(f"No usable discharge cycles found in {cell}")
-    return values
+        time, current = np.loadtxt(path, usecols=(0, 2), ndmin=2).T
+        # Discharge current is negative. Integrate adjacent samples only.
+        amps = np.maximum(-current, 0.0)
+        dt = np.diff(time)
+        mean_amps = (amps[:-1] + amps[1:]) / 2
+        # The standard plot skips clock resets and gaps longer than 10 seconds.
+        valid = (dt > 0) & (dt <= 10) & np.isfinite(mean_amps)
+        if valid.any():
+            capacities[int(cycle)] = np.sum(mean_amps[valid] * dt[valid]) / 3600
+
+    if not capacities:
+        raise ValueError(f"No usable {prefix} files in {discharge_folder}")
+    return pd.Series(capacities, dtype=float).sort_index()
+
+
+cell1 = read_cell(folder / "cell_1" / "discharge_data", 1)
+cell2 = read_cell(folder / "cell_2" / "discharge_data", 2)
+cell3 = read_cell(folder / "cell_3" / "discharge_data", 3)
 
 #%% Plot the figure
-
-cell1 = read_cell(1)
-cell2 = read_cell(2)
-cell3 = read_cell(3)
-
+nominal = 4.0  # Samsung 40T nominal capacity (Ah)
 plt.figure(figsize=(8, 5))
-plt.axhline(3.0, color="black", linestyle="--", label="30Q nominal capacity (3.0 Ah)")
-plt.axhline(0.90 * 3.0, color="slategray", linestyle=":", label="90% capacity (2.7 Ah)")
-plt.axhline(0.80 * 3.0, color="darkgoldenrod", linestyle=":", label="80% capacity (2.4 Ah)")
-plt.axhline(0.70 * 3.0, color="firebrick", linestyle=":", label="70% capacity (2.1 Ah)")
-plt.axhline(0.60 * 3.0, color="darkmagenta", linestyle=":", label="60% capacity (1.8 Ah)")
-plt.axhline(0.50 * 3.0, color="saddlebrown", linestyle=":", label="50% capacity (1.5 Ah)")
+plt.axhline(nominal, color="black", linestyle="--", label="40T nominal capacity (4.0 Ah)")
+plt.axhline(0.90 * nominal, color="slategray", linestyle=":", label="90% capacity (3.6 Ah)")
+plt.axhline(0.80 * nominal, color="darkgoldenrod", linestyle=":", label="80% capacity (3.2 Ah)")
+plt.axhline(0.70 * nominal, color="firebrick", linestyle=":", label="70% capacity (2.8 Ah)")
+plt.axhline(0.60 * nominal, color="darkmagenta", linestyle=":", label="60% capacity (2.4 Ah)")
+plt.axhline(0.50 * nominal, color="saddlebrown", linestyle=":", label="50% capacity (2.0 Ah)")
 plt.plot(cell1.index, cell1.values, ".", markersize=3, label="Cell 1")
 plt.plot(cell2.index, cell2.values, ".", markersize=3, label="Cell 2")
 plt.plot(cell3.index, cell3.values, ".", markersize=3, label="Cell 3")
-plt.ylim([1.4,3.1])
-plt.xlim([0.0,800])
+plt.xlim(left=0)
 plt.xlabel("Recorded cycle number")
 plt.ylabel("Discharge capacity (Ah)")
 plt.legend(framealpha=1)
 plt.grid(alpha=0.25)
 plt.tight_layout()
-plt.savefig("images/capacity_vs_cycle.png", dpi=200)
+plt.savefig(images / "capacity_vs_cycle.png", dpi=200)
 plt.show()
