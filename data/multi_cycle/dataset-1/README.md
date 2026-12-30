@@ -27,17 +27,4 @@ Discharge capacity for each cycle. The scattered low points are interrupted cycl
 Current, voltage, temperature, and strain for cycle 88, with the 60 minute rest between charge and discharge.
 </p>
 
-<p align="center">
-<img src="media/labSetup.jpg" title="Dataset 1 lab setup" alt="dataset-1 battery lab setup" width="500"/>
-</p>
-<p align="center">
-The battery lab around the time of this test, with the NH Research 9200 battery test systems on the left. This is a reference photo of the lab, not of this test's exact setup, as the lab layout changed often.
-</p>
-
-<p align="center">
-<img src="media/cells.jpeg" title="Dataset 1 cells" alt="dataset-1 cells in the temperature control enclosure" width="500"/>
-</p>
-<p align="center">
-Cells in the temperature control enclosure, with strain gauges, thermocouples, and cycler leads.
-</p>
 
