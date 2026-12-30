@@ -10,7 +10,7 @@
 - **Channels:** Elapsed time (s), cell voltage (V), current (A), temperature (°C), and strain (m/m), in that column order. The typical sampling interval was 1.0–1.3 s
 - **Cycler:** One ITECH IT-M3412 bidirectional DC power supply per cell. [Cycler hardware and test setup](https://github.com/ARTS-Laboratory/Battery-Lab-Hardware/tree/main/cyclers/three-cell-independent-convection-itech-3412)
 - **Capacity:** Integrating discharge current over time gives approximately 4.00 Ah for all three cells on cycle 1. Later recorded capacities were 3.07 Ah for cell 1 at cycle 1,166, 2.56 Ah for cell 2 at cycle 707, and 3.28 Ah for cell 3 at cycle 768, its last cycle before the partial discharge
-- **Files:** Tab-separated LabVIEW files (`.lvm`) in `data/cycling/cell_N/charging_data/` and `data/cycling/cell_N/discharge_data/`. Filenames identify the cell, cycle number, and phase (`ChargeCycle`, `ChargeWait`, `DischargeCycle`, or `DischargeWait`)
+- **Files:** Tab-separated LabVIEW files (`.lvm`) in `data/cycling/cell_N/charge/` and `data/cycling/cell_N/discharge/`. Filenames identify the cell, cycle number, and phase (`ChargeCycle`, `ChargeWait`, `DischargeCycle`, or `DischargeWait`)
 - **Notes:** Every discharge file with multiple samples repeats one strain value and one temperature value throughout the file. Both values can change between cycles. These channels therefore support cycle-to-cycle comparisons only. A flat trace does not establish that the cell’s strain or temperature stayed constant during discharge
 
 <p align="center">
