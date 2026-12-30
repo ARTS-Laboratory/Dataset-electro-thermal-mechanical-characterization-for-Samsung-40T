@@ -4,8 +4,8 @@ Long-term cycling of Samsung 40T cells, three cells per dataset. See each datase
 
 ## Dataset-1
 
-- 1C charge and discharge, with a 60 minute rest after each
-- 5/20/2024 – 9/20/2024
+- 1C charge and discharge
+- 1/6/2026 – 6/5/2026
 - Details: [dataset-1](dataset-1/README.md)
 
 <p align="center">
