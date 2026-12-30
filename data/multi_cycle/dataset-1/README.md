@@ -28,3 +28,16 @@ Current, voltage, temperature, and strain for cycle 88, with the 60 minute rest 
 </p>
 
 
+<p align="center">
+<img src="data/cycling/images/cycle_overview_02.png" title="Dataset 1 cycle 88" alt="dataset-1 cycle 88 profiles" width="600"/>
+</p>
+<p align="center">
+Current, voltage, temperature, and strain for cycle 88, with the 60 minute rest between charge and discharge.
+</p>
+
+<p align="center">
+<img src="media/IMG_0538.jpeg" title="Dataset 1 cycle 88" alt="dataset-1 cycle 88 profiles" width="600"/>
+</p>
+<p align="center">
+Three cylindrical cells mounted and wired for hoop strain measurements during cycling. The cells shown aare 18650-format cells. The same test board was used for the 21700-format Samsung 40T cells in Dataset 1.
+</p>

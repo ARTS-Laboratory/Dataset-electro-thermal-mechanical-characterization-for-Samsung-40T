@@ -52,9 +52,9 @@ def read_cell(discharge_folder, cell_number):
     return pd.Series(capacities, dtype=float).sort_index()
 
 
-cell1 = read_cell(folder / "cell_1" / "discharge_data", 1)
-cell2 = read_cell(folder / "cell_2" / "discharge_data", 2)
-cell3 = read_cell(folder / "cell_3" / "discharge_data", 3)
+cell1 = read_cell(folder / "cell_1" / "discharge", 1)
+cell2 = read_cell(folder / "cell_2" / "discharge", 2)
+cell3 = read_cell(folder / "cell_3" / "discharge", 3)
 
 #%% Plot the figure
 nominal = 4.0  # Samsung 40T nominal capacity (Ah)

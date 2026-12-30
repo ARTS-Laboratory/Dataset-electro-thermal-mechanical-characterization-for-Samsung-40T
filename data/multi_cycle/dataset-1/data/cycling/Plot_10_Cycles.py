@@ -8,8 +8,8 @@ https://github.com/ARTS-Laboratory/Dataset-electro-thermal-mechanical-characteri
 
 Place this script in data/cycling/ beside cell_1, cell_2, and cell_3.
 For example, the two records for cell 1, cycle 12 are:
-    cell_1/charging_data/1_ChargeCycle12.lvm
-    cell_1/discharge_data/1_DischargeCycle12.lvm
+    cell_1/charge/1_ChargeCycle12.lvm
+    cell_1/discharge/1_DischargeCycle12.lvm
 
 Each file starts its own clock at zero. Pair the files by their recorded
 cycle number. For display, place discharge immediately after charge on the
@@ -46,11 +46,11 @@ def has_trace(path):
 def paired_cycles(cell, number):
     pairs = {}
     prefix = f"{number}_DischargeCycle"
-    for discharge in (cell / "discharge_data").glob(f"{prefix}*.lvm"):
+    for discharge in (cell / "discharge").glob(f"{prefix}*.lvm"):
         suffix = discharge.stem[len(prefix):]
         if not suffix.isdecimal():
             continue
-        charge = cell / "charging_data" / f"{number}_ChargeCycle{suffix}.lvm"
+        charge = cell / "charge" / f"{number}_ChargeCycle{suffix}.lvm"
         if has_trace(discharge) and has_trace(charge):
             pairs[int(suffix)] = (charge, discharge)
     return pairs
