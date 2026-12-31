@@ -24,7 +24,7 @@ Cite this as:
   howpublished = {GitHub},  
   title  = {Dataset Electrothermal Deformation-Characterization for {S}amsung 40T},    
   groups = {ARTS-Lab},    
-  url    = {https://github.com/ARTS-Laboratory/dataset-electrothermal-deformation-characterization-for-samsung-40T-cell},   
+  url    = {https://github.com/ARTS-Laboratory/Dataset-electro-thermal-mechanical-characterization-for-Samsung-40T},   
   note  = {Accessed: Month dd, yyyy},   
 }
 
