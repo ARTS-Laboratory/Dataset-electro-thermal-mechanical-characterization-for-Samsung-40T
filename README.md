@@ -34,4 +34,3 @@ Cite this as:
 <p align="center">
 QR code for repo.
 </p>
-
