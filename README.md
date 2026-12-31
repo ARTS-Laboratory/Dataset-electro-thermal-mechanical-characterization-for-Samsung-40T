@@ -1,5 +1,5 @@
 # Dataset electro-thermal-mechanical characterization for Samsung 40T
-Repo containing the datasets for the Samsung 40T battery for electro-thermal, mechanical, and deformation characterization 
+Datasets for the Samsung 40T battery for electro-thermal, mechanical, and deformation characterization 
 
 ## Key Features of Samsung 40T cell
 - **Capacity**: 4,00mAh
