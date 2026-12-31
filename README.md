@@ -6,9 +6,9 @@ Datasets for the Samsung 40T battery for electro-thermal, mechanical, and deform
 - **Nominal voltage:** 3.6 V
 - **Maximum continuous discharge current:** 35 A
 - **Cell dimensions:**
-  - **Height:** 70.30 mm
-  - **Diameter:** 21.22 mm
-  - **External surface area:** 53.9 cm²
+  - **Height:** 70 mm
+  - **Diameter:** 21 mm
+  - **External surface area:**  53.1 cm²
 
 ## Licensing and Citation
 
