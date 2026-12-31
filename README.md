@@ -2,7 +2,7 @@
 Datasets for the Samsung 40T battery for electro-thermal, mechanical, and deformation characterization 
 
 ## Key Features of the Samsung 40T Cell
-- **Discharge capacity:** 4,000 mAh minimum
+- **Discharge capacity:** 4,000 mAh
 - **Nominal voltage:** 3.6 V
 - **Maximum continuous discharge current:** 35 A
 - **Cell dimensions:**
